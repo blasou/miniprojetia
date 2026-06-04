@@ -1,0 +1,237 @@
+/* =========================================================
+   MD-to-PDF Stylist — Direction artistique : NEO-BRUTALISME
+   Bordures noires epaisses, ombres dures decalees (sans flou),
+   aplats satures, zero arrondi, typo bold en capitales.
+   ========================================================= */
+
+:root{
+  --bg:#f3f0e7;          /* fond creme mat */
+  --ink:#111111;         /* noir d'encre */
+  --yellow:#ffd400;      /* accent principal */
+  --blue:#2b4cff;        /* accent secondaire */
+  --pink:#ff5470;        /* accent tertiaire */
+  --white:#ffffff;
+  --ok:#1f8a4c;
+  --err:#e4002b;
+  --border:3px solid var(--ink);
+  --shadow:6px 6px 0 0 var(--ink);
+  --shadow-sm:4px 4px 0 0 var(--ink);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  font-family:'IBM Plex Mono',monospace;
+  background:var(--bg);
+  background-image:radial-gradient(var(--ink) 1px, transparent 1px);
+  background-size:22px 22px;
+  background-position:-11px -11px;
+  color:var(--ink);
+  line-height:1.5;
+  min-height:100vh;
+  padding:40px 28px;
+}
+
+/* ---------------- HEADER ---------------- */
+header{max-width:1180px;margin:0 auto 40px}
+
+.badge{
+  display:inline-block;
+  background:var(--blue);color:var(--white);
+  font-weight:600;font-size:12px;letter-spacing:0.12em;
+  padding:6px 12px;border:var(--border);box-shadow:var(--shadow-sm);
+  transform:rotate(-2deg);margin-bottom:18px;
+}
+
+header h1{
+  font-family:'Archivo',sans-serif;font-weight:900;
+  font-size:clamp(42px,8vw,84px);line-height:0.92;
+  letter-spacing:-0.02em;text-transform:uppercase;
+}
+header p{
+  margin-top:18px;max-width:560px;font-size:14px;font-weight:500;
+  background:var(--yellow);display:inline-block;
+  padding:10px 14px;border:var(--border);box-shadow:var(--shadow-sm);
+}
+
+/* ---------------- LAYOUT ---------------- */
+.layout{
+  max-width:1180px;margin:0 auto;
+  display:grid;grid-template-columns:400px 1fr;gap:32px;
+  align-items:start;
+}
+@media (max-width:900px){.layout{grid-template-columns:1fr}}
+
+.panel{
+  background:var(--white);
+  border:var(--border);box-shadow:var(--shadow);
+  padding:26px;
+}
+.panel.history{grid-column:1 / -1}
+
+.panel h2{
+  font-family:'Archivo',sans-serif;font-weight:900;
+  font-size:15px;text-transform:uppercase;letter-spacing:0.04em;
+  margin-bottom:18px;
+}
+
+/* ---------------- DROPZONE ---------------- */
+.dropzone{
+  border:3px dashed var(--ink);
+  padding:36px 18px;text-align:center;cursor:pointer;
+  background:var(--bg);transition:transform .08s, background .12s;
+}
+.dropzone:hover{transform:translate(-2px,-2px);box-shadow:var(--shadow-sm)}
+.dropzone.dragover{background:var(--ink);color:var(--yellow);border-style:solid}
+.dropzone .big{font-family:'Archivo',sans-serif;font-weight:900;font-size:18px}
+.dropzone .small{font-size:12px;margin-top:8px;opacity:.7}
+.dropzone.loaded{
+  border-style:solid;background:var(--yellow);text-align:left;
+  box-shadow:var(--shadow-sm);
+}
+.file-info .name{font-family:'Archivo',sans-serif;font-weight:900;font-size:15px}
+.file-info .meta{font-size:12px;margin-top:6px}
+
+/* ---------------- CHAMPS / THEMES / SELECT ---------------- */
+.field{margin-top:26px}
+.field > label{
+  display:block;font-weight:600;font-size:12px;
+  text-transform:uppercase;letter-spacing:0.06em;margin-bottom:10px;
+}
+
+.themes{display:flex;flex-wrap:wrap;gap:10px}
+.theme-btn{
+  font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:12px;
+  padding:9px 14px;border:var(--border);background:var(--white);
+  cursor:pointer;transition:transform .08s, box-shadow .08s;
+}
+.theme-btn:hover{transform:translate(-2px,-2px);box-shadow:var(--shadow-sm)}
+.theme-btn.active{background:var(--pink);color:var(--white);box-shadow:var(--shadow-sm)}
+
+select#modelSelect{
+  width:100%;font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:14px;
+  border:var(--border);background:var(--white);color:var(--ink);
+  padding:12px;cursor:pointer;appearance:none;
+  background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);
+  background-position:calc(100% - 18px) 18px,calc(100% - 12px) 18px;
+  background-size:6px 6px,6px 6px;background-repeat:no-repeat;
+}
+select#modelSelect:focus{outline:none;box-shadow:var(--shadow-sm)}
+
+textarea{
+  width:100%;font-family:'IBM Plex Mono',monospace;font-size:13px;
+  border:var(--border);padding:12px;resize:vertical;min-height:78px;
+  background:var(--white);color:var(--ink);
+}
+textarea:focus{outline:none;box-shadow:var(--shadow-sm)}
+
+/* ---------------- BOUTONS ---------------- */
+.btn{
+  width:100%;margin-top:26px;
+  font-family:'Archivo',sans-serif;font-weight:900;font-size:16px;
+  text-transform:uppercase;letter-spacing:0.04em;
+  padding:16px;border:var(--border);cursor:pointer;
+  background:var(--yellow);color:var(--ink);box-shadow:var(--shadow);
+  transition:transform .08s, box-shadow .08s;
+}
+.btn:hover:not(:disabled){transform:translate(3px,3px);box-shadow:0 0 0 0 var(--ink)}
+.btn:active:not(:disabled){transform:translate(5px,5px)}
+.btn:disabled{opacity:.35;cursor:not-allowed;box-shadow:var(--shadow-sm)}
+.btn.ghost{background:var(--white)}
+.btn.variant{background:var(--blue);color:var(--white)}
+
+.btn-row{display:flex;gap:14px;margin-top:22px}
+.btn-row .btn{margin-top:0;flex:1;font-size:14px;padding:14px}
+
+.btn.small{
+  width:auto;margin-top:0;font-size:12px;padding:8px 14px;
+  background:var(--white);box-shadow:var(--shadow-sm);
+}
+
+/* ---------------- APERCU ---------------- */
+.preview-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.preview-head h2{margin-bottom:0}
+
+.status{
+  font-size:11px;font-weight:600;letter-spacing:0.08em;
+  padding:5px 10px;border:var(--border);background:var(--white);
+}
+.status.ok{background:var(--ok);color:var(--white)}
+.status.err{background:var(--err);color:var(--white)}
+
+#preview{
+  border:var(--border);background:var(--white);
+  min-height:560px;overflow:hidden;position:relative;
+}
+#preview iframe{width:100%;height:640px;border:none;display:block;background:#fff}
+
+.placeholder{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-family:'Archivo',sans-serif;font-weight:900;font-size:16px;
+  text-align:center;padding:24px;opacity:.35;text-transform:uppercase;
+}
+
+/* Spinner (carre, esprit brutaliste) */
+.spinner{
+  width:30px;height:30px;border:4px solid var(--ink);
+  border-top-color:var(--yellow);
+  animation:spin .7s steps(8) infinite;margin:0 auto 14px;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---------------- HISTORIQUE ---------------- */
+.history-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.history-head h2{margin-bottom:0}
+
+#historyList{display:flex;flex-direction:column;gap:10px}
+
+.hist-item{
+  border:var(--border);background:var(--bg);
+  padding:12px 16px;display:flex;justify-content:space-between;align-items:center;
+  cursor:pointer;gap:14px;transition:transform .08s, box-shadow .08s, background .12s;
+}
+.hist-item:hover{transform:translate(-2px,-2px);box-shadow:var(--shadow-sm);background:var(--white)}
+.hist-left{display:flex;flex-direction:column;gap:4px;min-width:0}
+.hist-name{font-family:'Archivo',sans-serif;font-weight:900;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hist-date{font-size:11px;opacity:.6}
+.hist-right{display:flex;align-items:center;gap:8px;flex-shrink:0}
+
+.tag{
+  font-size:10px;font-weight:600;letter-spacing:0.04em;
+  padding:3px 7px;border:2px solid var(--ink);background:var(--white);
+}
+.tag.model{background:var(--blue);color:var(--white)}
+.tag.variant{background:var(--pink);color:var(--white)}
+
+.hist-del{
+  font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:13px;
+  border:2px solid var(--ink);background:var(--white);
+  width:26px;height:26px;cursor:pointer;line-height:1;
+}
+.hist-del:hover{background:var(--err);color:var(--white)}
+
+.empty-hist{
+  font-family:'Archivo',sans-serif;font-weight:900;font-size:13px;
+  opacity:.35;text-transform:uppercase;padding:8px 0;
+}
+
+/* ---------------- EDITION PAR INSTRUCTION ---------------- */
+.edit-box{margin-top:22px}
+.edit-box > label{
+  display:block;font-weight:600;font-size:12px;
+  text-transform:uppercase;letter-spacing:0.06em;margin-bottom:10px;
+}
+.edit-row{display:flex;gap:12px;align-items:stretch}
+#editInput{
+  flex:1;font-family:'IBM Plex Mono',monospace;font-size:13px;
+  border:var(--border);padding:12px;background:var(--white);color:var(--ink);
+}
+#editInput:focus{outline:none;box-shadow:var(--shadow-sm)}
+#editInput:disabled{opacity:.4}
+.btn.small.accent{
+  background:var(--pink);color:var(--white);box-shadow:var(--shadow-sm);
+  white-space:nowrap;
+}
+.btn.small.accent:hover:not(:disabled){transform:translate(2px,2px);box-shadow:0 0 0 0 var(--ink)}
+
+.tag.edit{background:var(--yellow);color:var(--ink)}

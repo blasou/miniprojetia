@@ -1,0 +1,13 @@
+# macOS
+.DS_Store
+
+# Logs et fichiers temporaires
+*.log
+*.tmp
+
+# PDF generes localement (optionnel, decommente si tu ne veux pas les versionner)
+# *.pdf
+
+# Editeurs
+.vscode/
+.idea/

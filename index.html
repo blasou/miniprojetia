@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MD-to-PDF Stylist</title>
+
+<!-- Polices : Archivo (titres chunky) + IBM Plex Mono (code / labels) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<!-- Librairie tierce pour l'export PDF (etape 4) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+<!-- Feuille de style separee -->
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+  <div class="badge">LOCAL &middot; OLLAMA</div>
+  <h1>MD&rarr;PDF<br>STYLIST</h1>
+  <p>Depose un Markdown, choisis un style, le modele local genere un document HTML/CSS soigne. Exportable en PDF. Rien ne sort de ta machine.</p>
+</header>
+
+<main class="layout">
+
+  <!-- ============ COLONNE GAUCHE : entree ============ -->
+  <section class="panel">
+    <h2>01 / Fichier source</h2>
+
+    <div class="dropzone" id="dropzone">
+      <div class="big">GLISSE TON .MD ICI</div>
+      <div class="small">ou clique pour parcourir</div>
+    </div>
+    <input type="file" id="fileInput" accept=".md,.markdown,text/markdown" hidden>
+
+    <div class="field">
+      <label>02 / Theme des tableaux</label>
+      <div class="themes" id="themes">
+        <button class="theme-btn active" data-theme="corporate">CORPORATE</button>
+        <button class="theme-btn" data-theme="minimal">MINIMAL</button>
+        <button class="theme-btn" data-theme="editorial">EDITORIAL</button>
+        <button class="theme-btn" data-theme="classique">CLASSIQUE</button>
+        <button class="theme-btn" data-theme="elegant">ELEGANT</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>03 / Comparateur de modeles</label>
+      <select id="modelSelect"></select>
+    </div>
+
+    <div class="field">
+      <label>Instructions de style (optionnel)</label>
+      <textarea id="customStyle" placeholder="ex : bordures epaisses, accent jaune, mono pour les chiffres..."></textarea>
+    </div>
+
+    <button class="btn" id="generateBtn" disabled>GENERER &#9656;</button>
+  </section>
+
+  <!-- ============ COLONNE DROITE : apercu ============ -->
+  <section class="panel">
+    <div class="preview-head">
+      <h2>04 / Apercu</h2>
+      <span class="status" id="status">EN ATTENTE</span>
+    </div>
+
+    <!-- Le rendu de l'IA est injecte ICI, isole dans une iframe -->
+    <div id="preview">
+      <div class="placeholder">LE RENDU APPARAITRA ICI</div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn variant" id="variantBtn" disabled>&#8635; VARIANTE</button>
+      <button class="btn ghost" id="exportBtn" disabled>EXPORTER PDF &#9662;</button>
+    </div>
+
+    <div class="edit-box">
+      <label>Modifier par instruction</label>
+      <div class="edit-row">
+        <input type="text" id="editInput" placeholder="ex : agrandis les titres, mets les totaux en gras..." disabled>
+        <button class="btn small accent" id="editBtn" disabled>APPLIQUER</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HISTORIQUE (pleine largeur) ============ -->
+  <section class="panel history">
+    <div class="history-head">
+      <h2>05 / Historique</h2>
+      <button class="btn small" id="clearBtn">VIDER</button>
+    </div>
+    <div id="historyList"></div>
+  </section>
+
+</main>
+
+<!-- Scripts : core en premier, puis une fonctionnalite par fichier -->
+<script src="core.js?v=8" defer></script>
+<script src="models.js?v=8" defer></script>
+<script src="variant.js?v=8" defer></script>
+<script src="edit.js?v=8" defer></script>
+<script src="history.js?v=8" defer></script>
+</body>
+</html>
